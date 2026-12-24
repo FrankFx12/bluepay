@@ -78,9 +78,192 @@
         /* FLOATING CLOSE */
         .float-close { position: fixed; bottom: 30px; right: 25px; width: 55px; height: 55px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); cursor: pointer; border: 1px solid #f1f5f9; z-index: 99; transition: 0.3s; }
         .float-close:active { transform: scale(0.9); }
+
+        /* ===== CHRISTMAS ADDITIONS (ADDED) ===== */
+        /* Old price strikethrough + new price */
+        .price-old {
+            font-size: 16px;
+            font-weight: 700;
+            color: #94A3B8;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+        .price-note {
+            font-size: 11px;
+            font-weight: 800;
+            color: #15803d;
+            background: #dcfce7;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Falling snow */
+        .snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 60;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            text-shadow: 0 0 6px rgba(0, 82, 255, 0.35);
+            animation: snowFall linear infinite;
+            opacity: 0.85;
+        }
+        @keyframes snowFall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Hanging Santa holding gifts */
+        .santa-hang {
+            position: fixed;
+            top: 0;
+            right: 14px;
+            z-index: 70;
+            pointer-events: none;
+            transform-origin: top center;
+            animation: santaSway 3.5s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .santa-string {
+            width: 2px;
+            height: 28px;
+            background: linear-gradient(#ffd700, #b8860b);
+        }
+        .santa-figure {
+            font-size: 40px;
+            line-height: 1;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+        }
+        @keyframes santaSway {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+
+        /* Christmas tree corner decoration */
+        .xmas-tree {
+            position: fixed;
+            bottom: 20px;
+            left: 16px;
+            font-size: 44px;
+            z-index: 70;
+            pointer-events: none;
+            animation: treeSway 4s ease-in-out infinite;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+        }
+        @keyframes treeSway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Christmas popup modal */
+        .xmas-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+            animation: xmasFadeIn 0.3s ease;
+        }
+        .xmas-modal {
+            background: linear-gradient(135deg, #0b3d2e, #14532d);
+            color: #fff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+            border: 2px solid #ffd700;
+            animation: xmasPopIn 0.4s ease;
+        }
+        .xmas-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .xmas-header h2 {
+            color: #ffd700;
+            margin: 10px 0;
+            font-size: 1.5rem;
+        }
+        .xmas-icon { font-size: 2.5rem; display: block; }
+        .xmas-promo {
+            background: rgba(255, 215, 0, 0.12);
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .xmas-promo s { color: #ff6b6b; }
+        .xmas-promo strong { color: #ffd700; font-size: 1.2rem; }
+        .xmas-btn {
+            background: #ffd700;
+            color: #0b3d2e;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .xmas-btn:hover { background: #ffc400; }
+        @keyframes xmasFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes xmasPopIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
     </style>
 </head>
 <body>
+
+    <!-- ===== CHRISTMAS ADDITIONS (ADDED) ===== -->
+    <div class="snow-container" id="snowContainer"></div>
+    <div class="santa-hang">
+        <div class="santa-string"></div>
+        <div class="santa-figure">🎅🎁</div>
+    </div>
+    <div class="xmas-tree">🎄</div>
+
+    <!-- Christmas popup modal -->
+    <div id="xmasModal" class="xmas-modal-overlay" style="display:none;">
+        <div class="xmas-modal">
+            <button class="xmas-close" onclick="closeXmasModal()">✕</button>
+            <div class="xmas-header">
+                <span class="xmas-icon">🎄</span>
+                <h2>Merry Christmas, Esteemed Users! 🎅</h2>
+            </div>
+            <div class="xmas-body">
+                <p>Dear valued user, we wish you a joyful and prosperous Christmas season! 🎁</p>
+                <div class="xmas-promo">
+                    <p><strong>🎉 CHRISTMAS SPECIAL OFFER 🎉</strong></p>
+                    <p>Today, BPC code drops from <s>₦10,499</s> to <strong>₦7,499</strong>!</p>
+                    <p>Rush and grab this discount ASAP — valid for 24 hours only! ⏰</p>
+                </div>
+            </div>
+            <div class="xmas-footer">
+                <button class="xmas-btn" onclick="closeXmasModal()">Got it, thanks! 🎄</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== END CHRISTMAS ADDITIONS ===== -->
 
     <div id="toast">Account Number Copied!</div>
 
@@ -102,7 +285,10 @@
             <section id="step1" class="panel">
                 <div style="font-size: 11px; font-weight: 900; color: var(--brand); margin-bottom: 10px; letter-spacing: 1px;">CLEARANCE REQUIRED</div>
                 <h2>Secure BPC Code</h2>
-                <span class="price-tag">₦10,499.00</span>
+                <!-- ===== CHRISTMAS PRICE UPDATE (ADDED) ===== -->
+                <span class="price-tag">₦7,499.00 <span class="price-old">₦10,499.00</span></span>
+                <span class="price-note">🎄 Christmas Offer • Valid 24 Hours</span>
+                <!-- ===== END PRICE UPDATE ===== -->
 
                 <label>Verification Full Name</label>
                 <input id="userName" type="text" placeholder="Legal Name on ID">
@@ -122,7 +308,9 @@
 
             <section id="step3" class="panel hidden">
                 <h2>Transfer Funds</h2>
-                <p style="color: var(--slate); font-size: 14px; margin-bottom: 25px;">Transfer exactly <b>₦10,499.00</b> to the account below.</p>
+                <!-- ===== CHRISTMAS PRICE UPDATE (ADDED) ===== -->
+                <p style="color: var(--slate); font-size: 14px; margin-bottom: 25px;">Transfer exactly <b>₦7,499.00</b> to the account below.</p>
+                <!-- ===== END PRICE UPDATE ===== -->
 
                 <div class="bank-card">
                     <div class="detail-row">
@@ -219,6 +407,32 @@
             const ref = 'BPC-' + Math.random().toString(36).substr(2, 6).toUpperCase();
             document.getElementById('refID').innerText = ref;
             document.getElementById('modal').classList.add('active');
+        }
+
+        // ===== CHRISTMAS SNOW (ADDED) =====
+        (function makeSnow() {
+            const container = document.getElementById('snowContainer');
+            if (!container) return;
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 30; i++) {
+                const snow = document.createElement('div');
+                snow.className = 'snowflake';
+                snow.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                snow.style.left = Math.random() * 100 + '%';
+                snow.style.fontSize = (9 + Math.random() * 12) + 'px';
+                snow.style.animationDuration = (6 + Math.random() * 8) + 's';
+                snow.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(snow);
+            }
+        })();
+
+        // ===== CHRISTMAS POPUP (ADDED) =====
+        if (!sessionStorage.getItem('xmasSeen')) {
+            document.getElementById('xmasModal').style.display = 'flex';
+        }
+        function closeXmasModal() {
+            document.getElementById('xmasModal').style.display = 'none';
+            sessionStorage.setItem('xmasSeen', '1');
         }
     </script>
     <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
