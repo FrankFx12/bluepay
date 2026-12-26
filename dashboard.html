@@ -207,7 +207,7 @@
       50% { transform: rotate(6deg); }
     }
 
-    /* Christmas popup modal (same style as index) */
+    /* Popup modal (same style as index) */
     .xmas-modal-overlay {
       position: fixed;
       inset: 0;
@@ -227,7 +227,7 @@
       border-radius: 16px;
       padding: 30px;
       position: relative;
-      box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
       border: 2px solid #ffd700;
       animation: xmasPopIn 0.4s ease;
     }
@@ -283,24 +283,24 @@
     <div class="santa-figure">🎅🎁</div>
   </div>
 
-  <!-- Christmas popup modal (ADDED) -->
+  <!-- Upgrade popup modal (ADDED) -->
   <div id="xmasModal" class="xmas-modal-overlay" style="display:none;">
     <div class="xmas-modal">
       <button class="xmas-close" onclick="closeXmasModal()">✕</button>
       <div class="xmas-header">
-        <span class="xmas-icon">🎄</span>
-        <h2>Merry Christmas, Esteemed Users! 🎅</h2>
+        <span class="xmas-icon">🚀</span>
+        <h2>Website Upgrade Coming Soon!</h2>
       </div>
       <div class="xmas-body">
-        <p>Dear valued user, we wish you a joyful and prosperous Christmas season! 🎁</p>
+        <p>Dear esteemed users, BluePay is upgrading soon with new features and improvements! 🎯</p>
         <div class="xmas-promo">
-          <p><strong>🎉 CHRISTMAS SPECIAL OFFER 🎉</strong></p>
-          <p>Today, BPC code drops from <s>₦10,499</s> to <strong>₦7,499</strong>!</p>
-          <p>Rush and grab this discount ASAP — limited time only! ⏰</p>
+          <p><strong>⏳ RUSH NOW — PRE-UPGRADE PRICE ⏳</strong></p>
+          <p>BPC code is currently <strong>₦10,499</strong>.</p>
+          <p>Once the upgrade drops with new features, the price will increase. Grab it now before it goes up! 🚀</p>
         </div>
       </div>
       <div class="xmas-footer">
-        <button class="xmas-btn" onclick="closeXmasModal()">Got it, thanks! 🎄</button>
+        <button class="xmas-btn" onclick="closeXmasModal()">Got it, thanks! 🚀</button>
       </div>
     </div>
   </div>
@@ -457,7 +457,7 @@
       }
     })();
 
-    // ===== CHRISTMAS POPUP (ADDED) =====
+    // ===== UPGRADE POPUP (ADDED) =====
     if (!sessionStorage.getItem('xmasSeen')) {
       document.getElementById('xmasModal').style.display = 'flex';
     }

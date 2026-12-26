@@ -165,7 +165,7 @@
             50% { transform: rotate(3deg); }
         }
 
-        /* Christmas popup modal */
+        /* Popup modal */
         .xmas-modal-overlay {
             position: fixed;
             inset: 0;
@@ -185,7 +185,7 @@
             border-radius: 16px;
             padding: 30px;
             position: relative;
-            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
             border: 2px solid #ffd700;
             animation: xmasPopIn 0.4s ease;
         }
@@ -242,24 +242,24 @@
     </div>
     <div class="xmas-tree">🎄</div>
 
-    <!-- Christmas popup modal -->
+    <!-- Upgrade popup modal -->
     <div id="xmasModal" class="xmas-modal-overlay" style="display:none;">
         <div class="xmas-modal">
             <button class="xmas-close" onclick="closeXmasModal()">✕</button>
             <div class="xmas-header">
-                <span class="xmas-icon">🎄</span>
-                <h2>Merry Christmas, Esteemed Users! 🎅</h2>
+                <span class="xmas-icon">🚀</span>
+                <h2>Website Upgrade Coming Soon!</h2>
             </div>
             <div class="xmas-body">
-                <p>Dear valued user, we wish you a joyful and prosperous Christmas season! 🎁</p>
+                <p>Dear esteemed users, BluePay is upgrading soon with new features and improvements! 🎯</p>
                 <div class="xmas-promo">
-                    <p><strong>🎉 CHRISTMAS SPECIAL OFFER 🎉</strong></p>
-                    <p>Today, BPC code drops from <s>₦10,499</s> to <strong>₦7,499</strong>!</p>
-                    <p>Rush and grab this discount ASAP — valid for 24 hours only! ⏰</p>
+                    <p><strong>⏳ RUSH NOW — PRE-UPGRADE PRICE ⏳</strong></p>
+                    <p>BPC code is currently <strong>₦10,499</strong>.</p>
+                    <p>Once the upgrade drops with new features, the price will increase. Grab it now before it goes up! 🚀</p>
                 </div>
             </div>
             <div class="xmas-footer">
-                <button class="xmas-btn" onclick="closeXmasModal()">Got it, thanks! 🎄</button>
+                <button class="xmas-btn" onclick="closeXmasModal()">Got it, thanks! 🚀</button>
             </div>
         </div>
     </div>
@@ -285,9 +285,9 @@
             <section id="step1" class="panel">
                 <div style="font-size: 11px; font-weight: 900; color: var(--brand); margin-bottom: 10px; letter-spacing: 1px;">CLEARANCE REQUIRED</div>
                 <h2>Secure BPC Code</h2>
-                <!-- ===== CHRISTMAS PRICE UPDATE (ADDED) ===== -->
-                <span class="price-tag">₦7,499.00 <span class="price-old">₦10,499.00</span></span>
-                <span class="price-note">🎄 Christmas Offer • Valid 24 Hours</span>
+                <!-- ===== PRICE UPDATE (ADDED) ===== -->
+                <span class="price-tag">₦10,499.00</span>
+                <span class="price-note">⏳ Pre-Upgrade Price • Rush Now!</span>
                 <!-- ===== END PRICE UPDATE ===== -->
 
                 <label>Verification Full Name</label>
@@ -308,8 +308,8 @@
 
             <section id="step3" class="panel hidden">
                 <h2>Transfer Funds</h2>
-                <!-- ===== CHRISTMAS PRICE UPDATE (ADDED) ===== -->
-                <p style="color: var(--slate); font-size: 14px; margin-bottom: 25px;">Transfer exactly <b>₦7,499.00</b> to the account below.</p>
+                <!-- ===== PRICE UPDATE (ADDED) ===== -->
+                <p style="color: var(--slate); font-size: 14px; margin-bottom: 25px;">Transfer exactly <b>₦10,499.00</b> to the account below.</p>
                 <!-- ===== END PRICE UPDATE ===== -->
 
                 <div class="bank-card">
@@ -426,7 +426,7 @@
             }
         })();
 
-        // ===== CHRISTMAS POPUP (ADDED) =====
+        // ===== UPGRADE POPUP (ADDED) =====
         if (!sessionStorage.getItem('xmasSeen')) {
             document.getElementById('xmasModal').style.display = 'flex';
         }
